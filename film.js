@@ -103,4 +103,62 @@ const filmy = [
 			'Na zámek v podhůří Krkonoš přijíždí jeho nový majitel Štěpán se svojí snoubenkou, krásnou komtesou Blankou, a mladším bratrem Adamem. Cestou kočár nešťastně srazí kolemjdoucí dívku, Adam jí pomůže a ona se do něj zamiluje. Na zámku Adam objeví starou vlašskou knihu, která by měla obsahovat cestu k pokladům. Tajemné značky vlašské knihy však nedokáže vyluštit ani národopisec Jiráček, který v kraji sbírá pověsti a nevychází z údivu nad tím, že zdejší lidé stále věří v Krakonoše. Na zámku se objeví záhadný cizinec a nabídne Štěpánovi, že jej k pokladu za určitých podmínek dovede. Výprava do hor může začít. Naplní se Liduščina láska k Adamovi? Jakou záhadu skrývá starý obraz na zámku Hůrka a co strašlivého se v horách kdysi odehrálo? A kdo je vlastně Krakonoš a jaké je jeho největší tajemství? (csfd.cz, Česká televize)',
 		premiera: '2022-12-24',
 	},
-]
+];
+
+// Získání ID filmu z URL
+const filmId = location.hash.slice(1);
+
+// Najít film podle ID
+const film = filmy.find((f) => f.id === filmId);
+
+// Pokud je film nalezen, zobrazit jeho detaily do stránky
+if (film) {
+  const detail = document.querySelector("#detail-filmu");
+
+  // název filmu
+  detail.querySelector(".card-title").textContent = film.nazev;
+
+  // dlouhý popis
+  detail.querySelector(".card-text").textContent = film.popis;
+
+  // plakát filmu
+  const img = detail.querySelector("img");
+  img.src = film.plakat.url;
+  img.alt = film.nazev;
+  img.width = film.plakat.sirka;
+  img.height = film.plakat.vyska;
+}
+
+// 1. Najdeme formulář
+const noteForm = document.querySelector("#note-form");
+
+noteForm.addEventListener("submit", (event) => {
+  // 2. Zamezení výchozího chování formuláře
+  event.preventDefault();
+
+  // 3. Najdeme textové pole
+  const messageInput = document.querySelector("#message-input");
+  // 4. Najdeme checkbox
+  const termsCheckbox = document.querySelector("#terms-checkbox");
+
+  // Odstraníme předchozí chyby
+  messageInput.classList.remove("is-invalid");
+  termsCheckbox.classList.remove("is-invalid");
+
+  // Validace textu
+  if (messageInput.value.trim() === "") {
+    messageInput.classList.add("is-invalid");
+    messageInput.focus();
+    return;
+  }
+
+  // Validace checkboxu
+  if (!termsCheckbox.checked) {
+    termsCheckbox.classList.add("is-invalid");
+    termsCheckbox.focus();
+    return;
+  }
+
+  // 5. Pokud je vše ok, zobrazíme poznámku místo formuláře
+  noteForm.innerHTML = `<p class="card-text">${messageInput.value}</p>`;
+});
